@@ -1,5 +1,7 @@
 # Postia TypeScript SDK (`postia`)
 
+[![Official Postia SDK](https://img.shields.io/badge/Postia-Official%20SDK-000000?style=flat-square)](https://developers.postia.app/)
+
 Official TypeScript / Node.js SDK for the [Postia API](https://pub.postia.app). Zero runtime dependencies — uses native `fetch` and Web Crypto (`Node >= 18`, Deno, Bun, Cloudflare Workers, and modern browsers).
 
 ## Installation
