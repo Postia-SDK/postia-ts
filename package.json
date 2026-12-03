@@ -1,0 +1,49 @@
+{
+  "name": "postia",
+  "version": "1.0.0",
+  "description": "Official TypeScript/Node.js SDK for the Postia API — write, schedule, and publish social media posts.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "postia",
+    "social-media",
+    "scheduling",
+    "publishing",
+    "sdk",
+    "api"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Postia-SDK/postia-ts.git"
+  },
+  "homepage": "https://github.com/Postia-SDK/postia-ts#readme",
+  "bugs": {
+    "url": "https://github.com/Postia-SDK/postia-ts/issues"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}
