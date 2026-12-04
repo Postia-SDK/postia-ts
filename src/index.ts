@@ -130,8 +130,21 @@ export interface MeResponse {
 export interface Channel {
   channel_id: string;
   network: string;
+  /** Name of the channel, group, page or board posts go to. */
   title: string;
+  /** Username or id of the channel on the network. */
+  external_id?: string;
+  /** The connected account; only on `account:destination` channels. */
+  account?: { title: string; external_id: string };
   active: boolean;
+}
+
+function csv(v: string | string[] | undefined): string | undefined {
+  return Array.isArray(v) ? v.join(',') : v;
+}
+
+function isoDate(v: string | Date | undefined): string | undefined {
+  return v instanceof Date ? v.toISOString() : v;
 }
 
 export interface ListChannelsResponse {
@@ -263,8 +276,16 @@ export interface AddMediaFromUrlInput {
 }
 
 export interface GetAnalyticsParams {
+  /** Last N days (1-365). Ignored when `from` is set. */
   days?: number;
-  channel_id?: string;
+  /** One channel id or several, from `listChannels()`. */
+  channel_id?: string | string[];
+  /** One network or several, e.g. `['telegram', 'instagram']`. */
+  network?: string | string[];
+  /** Period start, ISO 8601 date or date-time (`2026-11-01`). */
+  from?: string | Date;
+  /** Period end, inclusive. A bare date means the end of that day. */
+  to?: string | Date;
 }
 
 export interface AnalyticsPublishing {
@@ -875,7 +896,10 @@ export class PostiaClient {
       query: params
         ? {
             days: params.days,
-            channel_id: params.channel_id,
+            channel_id: csv(params.channel_id),
+            network: csv(params.network),
+            from: isoDate(params.from),
+            to: isoDate(params.to),
           }
         : undefined,
       options,
