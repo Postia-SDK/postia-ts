@@ -311,9 +311,43 @@ export interface AnalyticsAudienceSeries {
   points: AnalyticsAudiencePoint[];
 }
 
+/** `null` means the network does not give that number. */
+export interface AnalyticsPostNumbers {
+  views: number | null;
+  reach: number | null;
+  likes: number | null;
+  comments: number | null;
+  shares: number | null;
+  saves: number | null;
+  clicks: number | null;
+}
+
+export interface AnalyticsPost extends AnalyticsPostNumbers {
+  post_id: string;
+  channel_id: string | null;
+  network: string | null;
+  /** The channel's name. */
+  title: string | null;
+  /** How the post begins. */
+  text: string;
+  url: string | null;
+  published_at: string;
+  /** When the network was last asked. */
+  read_at: string;
+}
+
+export interface AnalyticsPosts {
+  /** How many posts the totals cover. */
+  measured: number;
+  totals: AnalyticsPostNumbers;
+  /** The 20 most recent of them. */
+  posts: AnalyticsPost[];
+}
+
 export interface AnalyticsResponse {
   publishing?: AnalyticsPublishing;
   audience?: AnalyticsAudienceSeries[];
+  posts?: AnalyticsPosts;
 }
 
 export interface Webhook {
